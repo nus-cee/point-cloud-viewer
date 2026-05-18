@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Navbar from "@/components/Navbar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,9 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wang Chenyu",
-  description:
-    "Postgraduate student at NUS-ISS, interning at BETEKK. Bridging business and technology.",
+  title: "Point Cloud Viewer",
+  description: "3D point cloud visualization tool for PLY files",
 };
 
 export default function RootLayout({
@@ -30,7 +28,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased font-sans`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
         {children}
       </body>
     </html>

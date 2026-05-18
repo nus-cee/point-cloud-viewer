@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Point Cloud Viewer
+
+A 3D point cloud visualization tool built with Next.js and Three.js. Upload PLY files to visualize and interact with 3D point cloud data.
+
+## Features
+
+- Upload PLY files (ASCII format) via drag-and-drop or file browser
+- 3D visualization with orbit controls (rotate, zoom, pan)
+- Configurable point rendering (size, shape, opacity)
+- Vertex colors or uniform color mode
+- Toggle axes and grid helpers for spatial reference
+- Sample PLY files included (`public/point-cloud/`)
+
+## Tech Stack
+
+- **Next.js 16** — React framework
+- **Three.js** + **@react-three/fiber** + **@react-three/drei** — 3D rendering
+- **Tailwind CSS v4** — Styling
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to use the viewer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── layout.tsx              # Root layout
+│   ├── page.tsx                # Redirects to /point-cloud
+│   ├── globals.css             # Global styles
+│   └── point-cloud/
+│       ├── page.tsx            # Point cloud page (server component)
+│       └── PointCloudPageClient.tsx  # Client-side orchestrator
+├── components/
+│   ├── point-cloud/
+│   │   ├── PointCloudUpload.tsx      # File upload with drag-and-drop
+│   │   ├── PointCloudViewer.tsx      # Three.js 3D viewer
+│   │   └── PointCloudControlPanel.tsx # Viewer settings panel
+│   └── ui/
+│       └── button.tsx                # Button component
+└── lib/
+    ├── ply-parser.ts           # PLY file parser
+    ├── viewer-settings.ts      # Viewer settings types
+    └── utils.ts                # Utility functions
+```
